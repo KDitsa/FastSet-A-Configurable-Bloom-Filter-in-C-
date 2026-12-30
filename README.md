@@ -45,15 +45,11 @@ FastSet calculates its optimal filter size and number of hash functions using th
 
 ### Optimal bit-array size
 
-\[
-m = \frac{-n\ln(p)}{(\ln 2)^2}
-\]
+m = -(n * ln(p)) / (ln(2) * ln(2))
 
 ### Optimal number of hash functions
 
-\[
-k = \frac{m}{n}\ln 2
-\]
+k = (m / n) * ln(2)
 
 Where:
 
@@ -68,9 +64,7 @@ Where:
 
 Instead of computing independent hash functions for every bit position, FastSet uses double hashing:
 
-\[
-g_i(x) = (h_1(x) + i \cdot h_2(x)) \bmod m
-\]
+g(i, x) = (h1(x) + i * h2(x)) % m
 
 The implementation uses:
 
@@ -79,29 +73,6 @@ The implementation uses:
 - Double hashing to derive multiple bit positions.
 
 This reduces the need to implement and maintain many separate hash functions.
-
-## Project Architecture
-
-```text
-FastSet/
-│
-├── include/
-│   └── bloom_filter.hpp
-│
-├── src/
-│   ├── bloom_filter.cpp
-│   └── main.cpp
-│
-├── tests/
-│   └── test_bloom.cpp
-│
-├── benchmarks/
-│   └── benchmark.cpp
-│
-├── CMakeLists.txt
-├── README.md
-└── .gitignore
-```
 
 ### Main Components
 
@@ -125,11 +96,9 @@ FastSet/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FastSet.git
-cd FastSet
+git clone <repository_url>
+cd FastSet-A-Configurable-Bloom-Filter-in-C-
 ```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Configure the project
 
@@ -342,7 +311,3 @@ Potential extensions include:
 - Alternative hash-function evaluation.
 - Improved binary file format portability and integrity checks.
 - Automated parameter and capacity evaluation.
-
----
-
-**FastSet** – Exploring probabilistic data structures, hashing, memory efficiency, and performance in modern C++.
